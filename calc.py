@@ -235,6 +235,11 @@ class ModernDataVisualizationApp:
         self._init_chart()
         
         # ============================================================
+        # 绑定事件（必须在 _init_chart 之后，因为需要 self._canvas）
+        # ============================================================
+        self._bind_events()
+        
+        # ============================================================
         # 记录启动步骤
         # ============================================================
         self._add_analysis_step("应用程序启动")
@@ -275,9 +280,6 @@ class ModernDataVisualizationApp:
         self._build_action_section()
         self._build_project_section()
         self._build_main_content()
-        
-        # 绑定事件
-        self._bind_events()
 
     def _build_data_section(self):
         """构建数据管理区域"""
